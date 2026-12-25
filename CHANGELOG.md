@@ -2,6 +2,17 @@
 
 All notable user-facing changes to CIMon are documented here, newest first.
 
+## [0.1.21] (2026-12-25)
+
+### Security
+
+* Bumped the Rust dependency `url` to 2.5.9. The upstream fix stops a crash (stack overflow) when reading the origin of a URL with many nested `blob:` prefixes. CIMon uses that function only on the address of its own windows.
+* Bumped the Rust dependency `serde_json` to 1.0.157. It reads the responses from your CI provider and CIMon's own configuration. The upstream fixes cover a crash (stack overflow) on maliciously crafted JSON, a skipped validation of raw JSON values, and malformed text in one error message.
+* Bumped the Rust dependencies `tokio` to 1.54.1 and `rustix` to 1.1.6 to pick up upstream memory safety fixes, and `cookie` to 0.18.3 for a fix to encrypted cookies, a feature CIMon does not enable.
+* Bumped the interface translation library `i18next` to 26.7.2. The upstream fix concerns translation files supplied by an attacker. CIMon only loads the English and French text bundled with the app.
+* Bumped `quinn-udp` in the Rust lockfile to pick up its upstream fix. It does not ship in the app.
+* Bumped development only npm dependencies, including `vite`, `parse5`, `cross-spawn`, `undici`, `zod`, `vitest` and `minimatch`, to pick up upstream security fixes. None of them ships in the app.
+
 ## [0.1.20] (2026-10-21)
 
 ### Security
