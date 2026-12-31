@@ -2,7 +2,7 @@
 
 All notable user-facing changes to CIMon are documented here, newest first.
 
-## [0.1.21] (2026-12-25)
+## [0.1.21] (2026-12-31)
 
 ### Security
 
